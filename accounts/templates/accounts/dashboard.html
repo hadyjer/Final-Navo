@@ -1,0 +1,48 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Your NAVO dashboard{% endblock %}
+{% block content %}
+<div class="client-dashboard">
+  <div class="dashboard-heading">
+    <div>
+      <p class="eyebrow">Client dashboard</p>
+      <h1>Welcome, {{ user.first_name }}</h1>
+      <p>Manage your driver requests and account details.</p>
+    </div><a class="primary-button button-link" href="{% url 'bookings:create' %}">Request a driver</a>
+  </div>
+  <section class="summary-grid" aria-label="Booking summary">
+    <article><span>Total bookings</span><strong>{{ booking_counts.total|default:0 }}</strong></article>
+    <article><span>Pending review</span><strong>{{ booking_counts.pending|default:0 }}</strong></article>
+    <article><span>Confirmed</span><strong>{{ booking_counts.confirmed|default:0 }}</strong></article>
+    <article><span>Driver assigned</span><strong>{{ booking_counts.assigned|default:0 }}</strong></article>
+    <article><span>Completed</span><strong>{{ booking_counts.completed|default:0 }}</strong></article>
+  </section>
+  <section class="account-card dashboard-profile">
+    <h2>Account details</h2>
+    <p><strong>{{ profile }}</strong></p>
+    <p>{{ user.email }} · {{ profile.phone }}</p><a href="{% url 'accounts:profile' %}">Update profile</a>
+  </section>
+  <section class="account-card">
+    <h2>Recent bookings</h2>{% if recent_bookings %}<div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Service</th>
+            <th>Start</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>{% for booking in recent_bookings %}<tr>
+            <td>{{ booking.reference }}</td>
+            <td>{{ booking.get_category_display }}</td>
+            <td>{{ booking.start_date }}</td>
+            <td>{{ booking.get_status_display }}</td>
+            <td><a href="{% url 'bookings:detail' booking.pk %}">View</a></td>
+          </tr>{% endfor %}</tbody>
+      </table>
+    </div>{% else %}<p>You have no bookings yet. When you request a driver, you can track its status here.</p>{% endif
+    %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'core/staff_base.html' %}{% block title %}Review {{ booking.reference }} · NAVO{% endblock %}
+{% block content %}
+<p class="eyebrow">Staff booking review</p>
+<h1>{{ booking.reference }}</h1>
+<section class="account-card">
+  <h2>Client and request</h2>
+  <p><strong>Client:</strong> {{ booking.client.get_full_name }} · {{ booking.client.email }} ({{
+    booking.client.get_role_display }})</p>
+  <p><strong>Assignment contact:</strong> {{ booking.contact_person }} · {{ booking.contact_phone }}</p>
+  <p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+  <p><strong>Cancellation request:</strong> {{ booking.cancellation_requested_at|default:'None' }}{% if booking.cancellation_reason %} · {{ booking.cancellation_reason }}{% endif %}</p>
+  <p><strong>Category:</strong> {{ booking.get_category_display }} · {{ booking.get_duration_type_display }} · {{
+    booking.get_booking_type_display }}</p>
+  <p><strong>Period:</strong> {{ booking.start_date }} {{ booking.start_time }} – {{
+    booking.end_date|default:'Open-ended' }} {{ booking.end_time|default:'' }}</p>
+  <p><strong>Working days:</strong> {{ booking.working_days|join:', '|default:'Not recurring' }}</p>
+  <p><strong>Daily hours:</strong> {{ booking.daily_start_time|default:'—' }}–{{ booking.daily_end_time|default:'—' }}
+  </p>
+  <p><strong>Pickup:</strong> {{ booking.pickup_location }} · <strong>Destination:</strong> {{
+    booking.destination|default:'—' }}</p>
+  <p><strong>Description:</strong> {{ booking.assignment_description|linebreaksbr }}</p>
+  <p><strong>Instructions:</strong> {{ booking.special_instructions|default:'—'|linebreaksbr }}</p>
+</section>
+<section class="account-card">
+  <h2>Booking workflow</h2>
+  {% if status_form.fields.status.choices %}<form method="post" action="{% url 'bookings:staff_status' booking.pk %}">{%
+    csrf_token %}
+    {{ status_form.non_field_errors }}<div class="form-field"><label for="{{ status_form.status.id_for_label }}">Move to
+        status</label>{{ status_form.status }}{{ status_form.status.errors }}</div>
+    <div class="form-field"><label for="{{ status_form.note.id_for_label }}">Staff note / decision reason</label>{{
+      status_form.note }}{{ status_form.note.errors }}</div>
+    <button class="primary-button" type="submit">Save status</button>
+  </form>{% else %}<p>This booking has reached a final status.</p>{% endif %}
+</section>
+<section class="account-card">
+  <h2>Eligible drivers</h2>
+  <p>Driver eligibility is checked again when the assignment is saved.</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Driver</th>
+          <th>Contact</th>
+          <th>Vetting</th>
+          <th>Employment</th>
+          <th>Availability</th>
+          <th>Existing/upcoming assignments</th>
+          <th>Schedule result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for option in driver_options %}<tr>
+          <td>{{ option.driver.full_name }}</td>
+          <td>{{ option.driver.phone }}{% if option.driver.email %}<br>{{ option.driver.email }}{% endif %}</td>
+          <td>{{ option.driver.get_vetting_status_display }}</td>
+          <td>{{ option.driver.get_employment_status_display }}</td>
+          <td>{{ option.driver.get_availability_status_display }}</td>
+          <td>{% for assignment in option.upcoming %}{{ assignment.booking.reference }}: {{
+            assignment.booking.start_date }} {{ assignment.booking.start_time }} ({{ assignment.get_status_display
+            }})<br>{% empty %}No active assignments{% endfor %}</td>
+          <td>{% if option.eligible %}<strong>Eligible</strong>{% else %}{{ option.reason }}{% endif %}</td>
+        </tr>{% empty %}<tr>
+          <td colspan="7">No drivers have been added.</td>
+        </tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if booking.status == 'confirmed' or booking.status == 'driver_assigned' %}<form method="post"
+    action="{% url 'bookings:staff_assign' booking.pk %}" class="assignment-form">{% csrf_token %}
+    {{ assignment_form.non_field_errors }}
+    <div class="form-field"><label for="{{ assignment_form.driver.id_for_label }}">Assign a driver</label>{{
+      assignment_form.driver }}{{ assignment_form.driver.errors }}</div>
+    <div class="form-field"><label for="{{ assignment_form.notes.id_for_label }}">Assignment notes</label>{{
+      assignment_form.notes }}{{ assignment_form.notes.errors }}</div>
+    {% if booking.current_assignment %}<div class="form-field"><label
+        for="{{ assignment_form.reassignment_reason.id_for_label }}">Reason for replacing {{
+        booking.current_assignment.driver.full_name }}</label>{{ assignment_form.reassignment_reason }}{{
+      assignment_form.reassignment_reason.errors }}</div>{% endif %}
+    <button class="primary-button" type="submit">Save manual assignment</button>
+  </form>{% else %}<p>Confirm the booking before assigning a driver.</p>{% endif %}
+</section>
+<section class="account-card">
+  <h2>Assignment history</h2>{% for assignment in booking.assignments.all %}<p>{{ assignment.driver.full_name }} · {{
+    assignment.get_status_display }} · {{ assignment.assigned_at }}{% if assignment.end_reason %} · {{
+    assignment.end_reason }}{% endif %}</p>{% empty %}<p>No driver has been assigned.</p>{% endfor %}
+</section>
+<section class="account-card">
+  <h2>Status history</h2>{% for item in booking.status_history.all %}<p>{{ item.get_from_status_display|default:'Request created' }} → {{ item.get_to_status_display }} · {{ item.actor|default:'System' }} · {{ item.created_at }}{% if item.note %} · {{ item.note }}{% endif %}</p>{% endfor %}
+</section>
+{% endblock %}

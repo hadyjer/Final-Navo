@@ -1,0 +1,5 @@
+Dear {{ booking.client.first_name }},
+
+Your NAVO booking {{ booking.reference }} has been marked as completed.
+
+Thank you for choosing NAVO.

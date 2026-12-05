@@ -1,0 +1,99 @@
+{% extends 'core/staff_base.html' %}{% block title %}Reports · NAVO{% endblock %}
+{% block content %}<p class="eyebrow">Operations</p>
+<h1>Reports</h1>
+<section class="account-card">
+    <h2>Monthly booking summary</h2>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Total requests</th>
+                    <th>Completed</th>
+                </tr>
+            </thead>
+            <tbody>{% for month in monthly %}<tr>
+                    <td>{{ month.month|date:'F Y' }}</td>
+                    <td>{{ month.total }}</td>
+                    <td>{{ month.completed }}</td>
+                </tr>{% empty %}<tr>
+                    <td colspan="3">No booking activity in the last 12 months.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>
+<section class="account-card">
+    <h2>Client booking activity</h2>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>Total bookings</th>
+                    <th>Completed</th>
+                </tr>
+            </thead>
+            <tbody>{% for row in client_activity %}<tr>
+                    <td>{{ row.client__first_name }} {{ row.client__last_name }}<br>{{ row.client__email }}</td>
+                    <td>{{ row.client__role }}</td>
+                    <td>{{ row.total }}</td>
+                    <td>{{ row.completed_count }}</td>
+                </tr>{% empty %}<tr>
+                    <td colspan="4">No client booking activity.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>
+<section class="account-card">
+    <h2>Recent completed bookings</h2>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Client</th>
+                    <th>Category</th>
+                    <th>Start</th>
+                    <th>Updated</th>
+                </tr>
+            </thead>
+            <tbody>{% for booking in completed %}<tr>
+                    <td>{{ booking.reference }}</td>
+                    <td>{{ booking.client.get_full_name }}</td>
+                    <td>{{ booking.get_category_display }}</td>
+                    <td>{{ booking.start_date }}</td>
+                    <td>{{ booking.updated_at }}</td>
+                </tr>{% empty %}<tr>
+                    <td colspan="5">No completed bookings.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>
+<section class="account-card">
+    <h2>Driver assignment history</h2>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking</th>
+                    <th>Driver</th>
+                    <th>Status</th>
+                    <th>Assigned by</th>
+                    <th>Assigned at</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>{% for assignment in assignments %}<tr>
+                    <td>{{ assignment.booking.reference }}</td>
+                    <td>{{ assignment.driver.full_name }}</td>
+                    <td>{{ assignment.get_status_display }}</td>
+                    <td>{{ assignment.assigned_by|default:'—' }}</td>
+                    <td>{{ assignment.assigned_at }}</td>
+                    <td>{{ assignment.end_reason|default:'—' }}</td>
+                </tr>{% empty %}<tr>
+                    <td colspan="6">No assignment records.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>{% endblock %}

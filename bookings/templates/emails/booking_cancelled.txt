@@ -1,0 +1,7 @@
+Dear {{ booking.client.first_name }},
+
+Your NAVO booking {{ booking.reference }} has been cancelled.
+{% if booking.cancellation_reason %}
+Cancellation details: {{ booking.cancellation_reason }}
+{% endif %}
+Please contact NAVO if you need assistance.

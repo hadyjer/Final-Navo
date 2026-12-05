@@ -1,0 +1,64 @@
+{% extends 'core/staff_base.html' %}{% block title %}{{ driver.full_name }} · NAVO{% endblock %}
+{% block content %}<div class="dashboard-heading">
+    <div>
+        <p class="eyebrow">Driver record</p>
+        <h1>{{ driver.full_name }}</h1>
+        <p>{{ driver.get_vetting_status_display }} · {{ driver.get_employment_status_display }} · {{
+            driver.get_availability_status_display }}</p>
+    </div><a class="primary-button button-link" href="{% url 'drivers:edit' driver.pk %}">Edit driver</a>
+</div>
+<section class="account-card">
+    <h2>Contact and permit</h2>
+    <p><strong>Phone:</strong> {{ driver.phone }}</p>
+    <p><strong>Email:</strong> {{ driver.email|default:'Not provided' }}</p>
+    <p><strong>National ID reference:</strong> {{ driver.national_id_reference }}</p>
+    <p><strong>Driving permit:</strong> {{ driver.driving_permit_number }} (expires {{ driver.driving_permit_expiry }})
+    </p>
+    <p><strong>Experience:</strong> {{ driver.years_experience }} years</p>
+    <p><strong>Vetting date:</strong> {{ driver.vetting_date|default:'Not recorded' }}</p>
+    <p><strong>Vetting notes:</strong> {{ driver.vetting_notes|default:'None'|linebreaksbr }}</p>
+</section>
+<section class="account-card">
+    <div class="dashboard-heading">
+        <h2>Unavailable periods</h2><a href="{% url 'drivers:unavailable_create' driver.pk %}">Add period</a>
+    </div>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>{% for period in periods %}<tr>
+                    <td>{{ period.start_at }}</td>
+                    <td>{{ period.end_at }}</td>
+                    <td>{{ period.reason }}</td>
+                </tr>{% empty %}<tr>
+                    <td colspan="3">No manually entered unavailable periods.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>
+<section class="account-card">
+    <h2>Assignment history</h2>{% if driver.assignments.exists %}<div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking</th>
+                    <th>Period</th>
+                    <th>Assignment status</th>
+                    <th>Assigned</th>
+                </tr>
+            </thead>
+            <tbody>{% for assignment in driver.assignments.all %}<tr>
+                    <td>{{ assignment.booking.reference }}</td>
+                    <td>{{ assignment.booking.start_date }} – {{ assignment.booking.end_date|default:'Open-ended' }}
+                    </td>
+                    <td>{{ assignment.get_status_display }}</td>
+                    <td>{{ assignment.assigned_at }}</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>{% else %}<p>No assignment history yet.</p>{% endif %}
+</section>{% endblock %}

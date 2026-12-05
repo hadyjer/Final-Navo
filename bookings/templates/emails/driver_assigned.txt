@@ -1,0 +1,11 @@
+Dear {{ booking.client.first_name }},
+
+A NAVO driver has been assigned to your booking.
+
+Booking Reference: {{ booking.reference }}
+Driver: {{ assignment.driver.full_name }}
+Driver phone: {{ assignment.driver.phone }}
+Booking date: {{ booking.start_date }} at {{ booking.start_time }}
+Assignment details: {{ booking.assignment_description }}
+
+Thank you for choosing NAVO.

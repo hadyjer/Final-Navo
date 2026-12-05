@@ -1,0 +1,5 @@
+Welcome to NAVO, {{ user.first_name }}.
+
+Your account has been created. You can now sign in to request a professional driver for your own vehicle.
+
+Thank you for choosing NAVO.

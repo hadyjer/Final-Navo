@@ -1,0 +1,38 @@
+{% extends 'accounts/base.html' %}{% block title %}Booking history · NAVO{% endblock %}
+{% block content %}<div class="dashboard-heading">
+    <div>
+        <p class="eyebrow">Your account</p>
+        <h1>Booking history</h1>
+    </div><a class="primary-button button-link" href="{% url 'bookings:create' %}">Request a driver</a>
+</div>
+<section class="account-card">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Category</th>
+                    <th>Duration</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>{% for booking in page %}<tr>
+                    <td>{{ booking.reference }}</td>
+                    <td>{{ booking.get_category_display }}</td>
+                    <td>{{ booking.get_duration_type_display }}</td>
+                    <td>{{ booking.start_date }}</td>
+                    <td>{{ booking.end_date|default:'—' }}</td>
+                    <td>{{ booking.get_status_display }}</td>
+                    <td><a href="{% url 'bookings:detail' booking.pk %}">View</a></td>
+                </tr>{% empty %}<tr>
+                    <td colspan="7">You have not submitted a booking request yet.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>{% if page.has_other_pages %}<nav class="pagination"><span>Page {{ page.number }} of {{
+            page.paginator.num_pages }}</span>{% if page.has_previous %}<a
+            href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}{% if page.has_next %}<a
+            href="?page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+</section>{% endblock %}

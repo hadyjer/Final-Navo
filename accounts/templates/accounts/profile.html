@@ -1,0 +1,13 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Your profile · NAVO{% endblock %}
+{% block content %}
+<section class="account-card">
+  <p class="eyebrow">Account settings</p>
+  <h1>Your profile</h1>
+  <form method="post">{% csrf_token %}
+    {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{
+      field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+    <button class="primary-button" type="submit">Save changes</button>
+  </form>
+</section>
+{% endblock %}

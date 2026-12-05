@@ -1,0 +1,59 @@
+{% extends 'core/staff_base.html' %}
+{% block title %}Driver assignments · NAVO{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Staff workspace</p>
+<h1>Driver assignments</h1>
+
+<section class="account-card">
+    <form method="get" class="filter-row">
+        <input type="search" name="q" value="{{ query }}" placeholder="Booking reference, driver, or phone">
+        <select name="status">
+            <option value="">All history</option>
+            {% for value, label in statuses %}
+                <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button class="primary-button" type="submit">Filter</button>
+    </form>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking</th>
+                    <th>Driver</th>
+                    <th>Status</th>
+                    <th>Assigned by</th>
+                    <th>Assigned at</th>
+                    <th>Notes / replacement reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in page %}
+                    <tr>
+                        <td><a href="{% url 'bookings:staff_detail' assignment.booking.pk %}">{{ assignment.booking.reference }}</a><br>{{ assignment.booking.start_date }}</td>
+                        <td>{{ assignment.driver.full_name }}<br>{{ assignment.driver.phone }}</td>
+                        <td>{{ assignment.get_status_display }}</td>
+                        <td>{{ assignment.assigned_by|default:'—' }}</td>
+                        <td>{{ assignment.assigned_at }}</td>
+                        <td>{{ assignment.end_reason|default:assignment.notes|default:'—' }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No assignments match these filters.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="pagination">
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}&amp;q={{ query }}&amp;status={{ status }}">Previous</a>
+        {% endif %}
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}&amp;q={{ query }}&amp;status={{ status }}">Next</a>
+        {% endif %}
+    </nav>
+</section>
+{% endblock %}

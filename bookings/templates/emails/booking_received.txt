@@ -1,0 +1,11 @@
+Dear {{ booking.client.first_name }},
+
+Thank you for choosing NAVO.
+
+Your booking request has been received successfully. One of our representatives will review your request and get in touch with you shortly.
+
+Booking Reference: {{ booking.reference }}
+
+Thank you for trusting NAVO with your driving needs.
+
+NAVO Team

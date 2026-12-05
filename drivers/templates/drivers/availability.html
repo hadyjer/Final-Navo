@@ -1,0 +1,41 @@
+{% extends 'core/staff_base.html' %}{% block title %}Driver availability · NAVO{% endblock %}
+{% block content %}<p class="eyebrow">Staff workspace</p>
+<h1>Driver availability</h1>
+<p>Current availability is calculated from vetting, employment, permit validity, unavailable periods, and active
+    bookings.</p>
+<section class="account-card">
+    <form method="get" class="filter-row"><select name="status">
+            <option value="">All current statuses</option>{% for value,label in statuses %}<option value="{{ value }}"
+                {% if selected == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select><button class="primary-button" type="submit">Filter</button></form>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Driver</th>
+                    <th>Current status</th>
+                    <th>Vetting/employment</th>
+                    <th>Unavailable periods</th>
+                    <th>Upcoming assignments</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>{% for row in rows %}<tr>
+                    <td>{{ row.driver.full_name }}<br>{{ row.driver.phone }}</td>
+                    <td>{{ row.current_label }}</td>
+                    <td>{{ row.driver.get_vetting_status_display }} / {{ row.driver.get_employment_status_display }}
+                    </td>
+                    <td>{% for period in row.driver.unavailable_periods.all %}{% if period.end_at >= now %}{{
+                        period.start_at }}–{{ period.end_at }} · {{ period.reason }}<br>{% endif %}{% empty %}None
+                        recorded{% endfor %}</td>
+                    <td>{% for assignment in row.upcoming %}<a
+                            href="{% url 'bookings:staff_detail' assignment.booking.pk %}">{{
+                            assignment.booking.reference }}</a> · {{ assignment.booking.start_date }} {{
+                        assignment.booking.start_time }}<br>{% empty %}None scheduled{% endfor %}</td>
+                    <td><a href="{% url 'drivers:detail' row.driver.pk %}">Manage</a></td>
+                </tr>{% empty %}<tr>
+                    <td colspan="6">No drivers found.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>{% endblock %}

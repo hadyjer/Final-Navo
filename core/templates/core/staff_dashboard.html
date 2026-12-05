@@ -1,0 +1,107 @@
+{% extends 'core/staff_base.html' %}
+{% block title %}Administrator dashboard · NAVO{% endblock %}
+{% block content %}
+<div class="staff-dashboard">
+  <div class="staff-dashboard-heading">
+    <div>
+      <p class="eyebrow">NAVO operations</p>
+      <h1>Administrator dashboard</h1>
+      <p class="dashboard-intro">A quick view of clients, drivers, and booking activity.</p>
+    </div>
+    <div class="dashboard-actions">
+      <a class="primary-button" href="{% url 'bookings:staff_list' %}">Review bookings</a>
+      <a class="secondary-link-button" href="{% url 'drivers:create' %}">Add a driver</a>
+    </div>
+  </div>
+
+  <section class="metric-section" aria-labelledby="client-metrics-heading">
+    <div class="metric-section-heading">
+      <div>
+        <h2 id="client-metrics-heading">Clients</h2>
+        <p>Registered individual and business accounts</p>
+      </div><a href="{% url 'core:client_management' %}">Manage clients</a>
+    </div>
+    <div class="metric-grid">
+      <article class="metric-card"><span>Total clients</span><strong>{{ total_clients }}</strong></article>
+      <article class="metric-card"><span>Individuals</span><strong>{{ individual_clients }}</strong></article>
+      <article class="metric-card"><span>Businesses</span><strong>{{ business_clients }}</strong></article>
+    </div>
+  </section>
+
+  <section class="metric-section" aria-labelledby="driver-metrics-heading">
+    <div class="metric-section-heading">
+      <div>
+        <h2 id="driver-metrics-heading">Drivers</h2>
+        <p>Vetting, employment, and current availability</p>
+      </div><a href="{% url 'drivers:availability' %}">View availability</a>
+    </div>
+    <div class="metric-grid">
+      <article class="metric-card"><span>Total drivers</span><strong>{{ total_drivers }}</strong></article>
+      <article class="metric-card"><span>Approved</span><strong>{{ approved_drivers }}</strong></article>
+      <article class="metric-card metric-card-attention"><span>Pending vetting</span><strong>{{ pending_vetting }}</strong></article>
+      <article class="metric-card"><span>Available now</span><strong>{{ available_drivers }}</strong></article>
+      <article class="metric-card"><span>Unavailable</span><strong>{{ unavailable_drivers }}</strong></article>
+      <article class="metric-card"><span>On assignment</span><strong>{{ on_assignment_drivers }}</strong></article>
+    </div>
+  </section>
+
+  <section class="metric-section" aria-labelledby="booking-metrics-heading">
+    <div class="metric-section-heading">
+      <div>
+        <h2 id="booking-metrics-heading">Bookings</h2>
+        <p>Requests and service progress</p>
+      </div><a href="{% url 'core:booking_calendar' %}">Open calendar</a>
+    </div>
+    <div class="metric-grid">
+      <article class="metric-card"><span>Total bookings</span><strong>{{ total_bookings }}</strong></article>
+      <article class="metric-card metric-card-attention"><span>Pending</span><strong>{{ pending_bookings }}</strong>
+      </article>
+      <article class="metric-card"><span>Confirmed</span><strong>{{ confirmed_bookings }}</strong></article>
+      <article class="metric-card"><span>Driver assigned</span><strong>{{ assigned_bookings }}</strong></article>
+      <article class="metric-card"><span>Completed</span><strong>{{ completed_bookings }}</strong></article>
+    </div>
+  </section>
+
+  <div class="dashboard-lists">
+    <section class="account-card dashboard-list-card">
+      <div class="dashboard-list-heading">
+        <div>
+          <h2>Requests needing attention</h2>
+          <p>Pending and under-review bookings</p>
+        </div><a href="{% url 'bookings:staff_list' %}">All bookings</a>
+      </div>
+      {% for booking in pending_requests %}
+      <article class="dashboard-list-item">
+        <div><a class="dashboard-item-title" href="{% url 'bookings:staff_detail' booking.pk %}">{{ booking.reference
+            }}</a><span class="status-pill">{{ booking.get_status_display }}</span>
+          <p>{{ booking.client.get_full_name }} · {{ booking.client.email }}</p>
+        </div>
+        <div class="dashboard-item-meta"><span>{{ booking.get_category_display }}</span><span>{{ booking.start_date }} ·
+            {{ booking.start_time }}</span><a href="{% url 'bookings:staff_detail' booking.pk %}">Review request →</a>
+        </div>
+      </article>
+      {% empty %}<p class="dashboard-empty">No requests are waiting for review.</p>{% endfor %}
+    </section>
+
+    <section class="account-card dashboard-list-card">
+      <div class="dashboard-list-heading">
+        <div>
+          <h2>Current assignments</h2>
+          <p>Bookings with an active driver assignment</p>
+        </div><a href="{% url 'bookings:assignments' %}">Assignment history</a>
+      </div>
+      {% for assignment in recent_assignments %}
+      <article class="dashboard-list-item">
+        <div><a class="dashboard-item-title" href="{% url 'bookings:staff_detail' assignment.booking.pk %}">{{
+            assignment.booking.reference }}</a>
+          <p>{{ assignment.driver.full_name }} · {{ assignment.driver.phone }}</p>
+        </div>
+        <div class="dashboard-item-meta"><span>{{ assignment.booking.start_date }} · {{ assignment.booking.start_time
+            }}</span><span>{{ assignment.booking.get_status_display }}</span><a
+            href="{% url 'bookings:staff_detail' assignment.booking.pk %}">View booking →</a></div>
+      </article>
+      {% empty %}<p class="dashboard-empty">No active assignments.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

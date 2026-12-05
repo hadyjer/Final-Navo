@@ -1,0 +1,44 @@
+{% extends 'accounts/base.html' %}{% block title %}{{ booking.reference }} · NAVO{% endblock %}
+{% block content %}<div class="dashboard-heading">
+    <div>
+        <p class="eyebrow">Booking details</p>
+        <h1>{{ booking.reference }}</h1>
+        <p class="status-pill">{{ booking.get_status_display }}</p>
+    </div><a href="{% url 'bookings:list' %}">Back to booking history</a>
+</div>
+<section class="account-card">
+    <h2>Service</h2>
+    <p><strong>Category:</strong> {{ booking.get_category_display }}</p>
+    <p><strong>Duration:</strong> {{ booking.get_duration_type_display }} · {{ booking.get_booking_type_display }}</p>
+    <p><strong>Start:</strong> {{ booking.start_date }} at {{ booking.start_time }}</p>
+    <p><strong>End:</strong> {{ booking.end_date|default:'Not specified' }}{% if booking.end_time %} at {{
+        booking.end_time }}{% endif %}</p>{% if booking.working_days %}<p><strong>Working days:</strong> {{
+        booking.working_days|join:', ' }}</p>
+    <p><strong>Daily hours:</strong> {{ booking.daily_start_time }}–{{ booking.daily_end_time }}</p>{% endif %}<p>
+        <strong>Pickup:</strong> {{ booking.pickup_location }}</p>{% if booking.destination %}<p>
+        <strong>Destination:</strong> {{ booking.destination }}</p>{% endif %}<p><strong>Assignment:</strong> {{
+        booking.assignment_description|linebreaksbr }}</p>{% if booking.special_instructions %}<p><strong>Special
+            instructions:</strong> {{ booking.special_instructions|linebreaksbr }}</p>{% endif %}<p>
+        <strong>Contact:</strong> {{ booking.contact_person }} · {{ booking.contact_phone }}</p>
+    <p><strong>Submitted:</strong> {{ booking.submitted_at }}</p>
+</section>
+{% with assignment=booking.current_assignment %}{% if assignment %}<section class="account-card">
+    <h2>Your NAVO driver</h2>
+    <p><strong>{{ assignment.driver.full_name }}</strong></p>
+    <p>{{ assignment.driver.phone }}</p>
+    <p>For booking {{ booking.reference }}.</p>
+</section>{% endif %}{% endwith %}
+<section class="account-card">
+    <h2>Status history</h2>
+    <ol class="history-list">{% for item in booking.status_history.all %}<li><strong>{{ item.get_to_status_display
+                }}</strong> · {{ item.created_at }}{% if item.note %}<p>{{ item.note }}</p>{% endif %}</li>{% empty %}
+        <li>Request submitted.</li>{% endfor %}</ol>
+</section>
+{% if booking.status != 'completed' and booking.status != 'cancelled' %}<section class="account-card">
+    <h2>Request cancellation</h2>{% if booking.cancellation_requested_at %}<p>Your cancellation request was sent on {{
+        booking.cancellation_requested_at }}. NAVO will follow up.</p>{% else %}<form method="post">{% csrf_token
+        %}<input type="hidden" name="action" value="request_cancellation">
+        <div class="form-field"><label for="reason">Reason (optional)</label><textarea id="reason" name="reason"
+                rows="3"></textarea></div><button class="secondary-button" type="submit">Request cancellation</button>
+    </form>{% endif %}
+</section>{% endif %}{% endblock %}

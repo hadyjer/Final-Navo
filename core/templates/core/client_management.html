@@ -1,0 +1,59 @@
+{% extends 'core/staff_base.html' %}
+{% block title %}Client management · NAVO{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Staff workspace</p>
+<h1>Client management</h1>
+
+<section class="account-card">
+    <form method="get" class="filter-row">
+        <input type="search" name="q" value="{{ query }}" placeholder="Name, email, company, or phone">
+        <select name="role">
+            <option value="">All client types</option>
+            {% for value, label in roles %}
+                <option value="{{ value }}" {% if role == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button class="primary-button" type="submit">Search</button>
+    </form>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Type</th>
+                    <th>Company</th>
+                    <th>Phone</th>
+                    <th>Bookings</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in page %}
+                    <tr>
+                        <td><a href="{% url 'core:client_detail' client.pk %}">{{ client.get_full_name }}</a><br>{{ client.email }}</td>
+                        <td>{{ client.get_role_display }}</td>
+                        <td>{{ client.client_profile.company_name|default:'—' }}</td>
+                        <td>{{ client.client_profile.phone }}</td>
+                        <td>{{ client.bookings.count }}</td>
+                        <td>{{ client.date_joined|date:'Y-m-d' }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No client accounts found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="pagination">
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}&amp;q={{ query }}&amp;role={{ role }}">Previous</a>
+        {% endif %}
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}&amp;q={{ query }}&amp;role={{ role }}">Next</a>
+        {% endif %}
+    </nav>
+</section>
+{% endblock %}

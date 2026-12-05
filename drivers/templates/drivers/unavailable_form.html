@@ -1,0 +1,8 @@
+{% extends 'core/staff_base.html' %}{% block title %}Add unavailable period · NAVO{% endblock %}
+{% block content %}<section class="account-card">
+    <p class="eyebrow">{{ driver.full_name }}</p>
+    <h1>Record unavailable time</h1>
+    <p>Use this for leave, holidays, or other commitments.</p>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary-button" type="submit">Save period</button>
+    </form>
+</section>{% endblock %}

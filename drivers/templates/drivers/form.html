@@ -1,0 +1,8 @@
+{% extends 'core/staff_base.html' %}{% block title %}{{ title }} · NAVO{% endblock %}
+{% block content %}<section class="account-card">
+    <p class="eyebrow">Staff only</p>
+    <h1>{{ title }}</h1>
+    <p>Driver approval is recorded by NAVO staff after physical vetting.</p>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary-button" type="submit">Save driver</button>
+    </form>
+</section>{% endblock %}

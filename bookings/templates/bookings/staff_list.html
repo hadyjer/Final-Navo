@@ -1,0 +1,73 @@
+{% extends 'core/staff_base.html' %}
+{% block title %}Booking management · NAVO{% endblock %}
+
+{% block content %}
+<div class="dashboard-heading">
+    <div>
+        <p class="eyebrow">Staff workspace</p>
+        <h1>Booking management</h1>
+        <p>Requests needing review are shown first.</p>
+    </div>
+</div>
+
+<section class="account-card">
+    <form method="get" class="filter-row">
+        <input type="search" name="q" value="{{ query }}" placeholder="Reference or client" aria-label="Search bookings">
+        <select name="status">
+            <option value="">All statuses</option>
+            {% for value, label in statuses %}
+                <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <select name="sort">
+            <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option>
+            <option value="start" {% if sort == 'start' %}selected{% endif %}>Start date</option>
+            <option value="client" {% if sort == 'client' %}selected{% endif %}>Client name</option>
+            <option value="reference" {% if sort == 'reference' %}selected{% endif %}>Reference</option>
+        </select>
+        <button class="primary-button" type="submit">Filter</button>
+    </form>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Client</th>
+                    <th>Category</th>
+                    <th>Start</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in page %}
+                    <tr {% if booking.status == 'pending' or booking.status == 'under_review' %}class="pending-row"{% endif %}>
+                        <td>{{ booking.reference }}</td>
+                        <td>{{ booking.client.get_full_name }} · {{ booking.client.email }}</td>
+                        <td>{{ booking.get_category_display }}</td>
+                        <td>{{ booking.start_date }} {{ booking.start_time }}</td>
+                        <td>
+                            {{ booking.get_status_display }}
+                            {% if booking.cancellation_requested_at %}<strong> · Cancellation requested</strong>{% endif %}
+                        </td>
+                        <td><a href="{% url 'bookings:staff_detail' booking.pk %}">Review</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No booking requests found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="pagination">
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}&amp;q={{ query }}&amp;status={{ status }}&amp;sort={{ sort }}">Previous</a>
+        {% endif %}
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}&amp;q={{ query }}&amp;status={{ status }}&amp;sort={{ sort }}">Next</a>
+        {% endif %}
+    </nav>
+</section>
+{% endblock %}

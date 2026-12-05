@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Driver in Kampala | NAVO</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Book a professional driver in Kampala with NAVO. Fast, reliable, and safe driver services available on demand.">
+
+    <meta name="keywords"
+        content="book driver Kampala, hire driver now Uganda, contact NAVO driver services, driver booking Kampala">
+
+    <meta name="author" content="NAVO Uganda">
+
+    <meta property="og:title" content="Book a Driver in Kampala | NAVO">
+    <meta property="og:description" content="Contact NAVO to book a trusted driver in Kampala quickly and easily.">
+    <meta property="og:url" content="https://hadyjer.github.io/Navo/contact.html">
+
+    <meta name="twitter:title" content="Book a Driver Kampala | NAVO">
+    <meta name="twitter:description" content="Quickly book a professional driver in Kampala with NAVO.">
+
+    <!-- FAVICON -->
+    <link rel="icon" href="{% static 'core/images/navo_favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'core/contact.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "NAVO Driver Services",
+  "image": "https://hadyjer.github.io/Navo/images/preview.jpg",
+  "url": "https://hadyjer.github.io/Navo/",
+  "telephone": "+256753492143",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kampala",
+    "addressCountry": "UG"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Kampala"
+  },
+  "serviceType": "Driver and Chauffeur Services",
+  "priceRange": "$$",
+  "sameAs": [
+    "https://linkedin.com/in/nakiddehadijah",
+    "https://facebook.com/hadyjer",
+    "https://instagram.com/hady_jer",
+    "https://tiktok.com/@hady_jer"
+  ]
+}
+</script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact NAVO Driver Services",
+  "url": "https://hadyjer.github.io/Navo/contact.html",
+  "about": {
+    "@type": "LocalBusiness",
+    "name": "NAVO Driver Services",
+    "telephone": "+256753492143"
+  }
+}
+</script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo-text">
+            <a href="{% url 'core:home' %}"><img src="{% static 'core/images/navologo.png' %}" alt="Navo"
+                    class="logo"></a>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <!-- Menu -->
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+                <li><a href="{% url 'core:services' %}">Services</a></li>
+                <li><a href="{% url 'core:contact' %}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <!-- Contact Form -->
+        <section class="booking">
+            <div class="booking-wrapper">
+                <div>
+                    <img src="{% static 'core/images/about4.png' %}" alt="illustration">
+                </div>
+                <div>
+                    <div>
+                        <h3 class="booking-info">Book a Driver</h3>
+
+                        <p>Request a vetted NAVO driver for your own vehicle. Create a client account to submit a
+                            booking and track its progress.</p>
+                        <div class="contact-actions">
+                            <a class="booking-action" href="{% url 'accounts:register' %}">Create client account</a>
+                            <a class="booking-login" href="{% url 'accounts:login' %}">Already have an account? Log
+                                in</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <hr style="border: 1px solid #e6af2e; margin: 15px 20px;">
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <!-- LEFT -->
+            <div class="footer-brand">
+
+                <h2 class="footer-logo">
+                    NAVO
+                </h2>
+
+                <p>
+                    Professional driver and mobility services designed to make
+                    movement around Kampala safer, smoother, and more productive
+                    for individuals and businesses.
+                </p>
+
+                <div class="socials">
+                    <a href="https://x.com/navoug" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://linkedin.com/company/navo-ug/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://facebook.com/share/1CUoRBxykX/" target="_blank"><i
+                            class="fa-brands fa-facebook"></i></a>
+                    <a href="https://instagram.com/navo.ug" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-links">
+
+                <div>
+                    <h3>Company</h3>
+
+                    <a href="{% url 'core:about' %}">About Us</a>
+                    <a href="{% url 'core:services' %}">Services</a>
+                    <a href="#">Careers</a>
+                    <a href="#">News & Updates</a>
+                </div>
+
+                <div>
+                    <h3>Mobility</h3>
+
+                    <a href="{% url 'core:contact' %}">On-Demand Drivers</a>
+                    <a href="{% url 'core:contact' %}">Airport Transfers</a>
+                    <a href="{% url 'core:contact' %}">Corporate Drivers</a>
+                    <a href="{% url 'core:contact' %}">Monthly Drivers</a>
+                </div>
+
+                <div>
+                    <h3>Support</h3>
+
+                    <a href="{% url 'core:contact' %}">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="footer-newsletter">
+
+                <h2>Get in touch</h2>
+
+                <p>
+                    Receive updates, service announcements,
+                    and mobility insights from NAVO.
+                </p>
+
+
+                <a href="{% url 'core:contact' %}">
+                    <button>
+                        Contact
+                    </button>
+                </a>
+
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+
+            <div class="bottom-item">
+                <i class="fas fa-location-dot"></i>
+
+                <div>
+                    <span>LOCATION</span>
+                    <p>Kampala, Uganda</p>
+                </div>
+            </div>
+
+            <div class="bottom-item">
+                <i class="fas fa-envelope"></i>
+
+                <div>
+                    <span>EMAIL US</span>
+                    <p>navoug@outlook.com</p>
+                </div>
+            </div>
+
+            <div class="bottom-item">
+                <i class="fas fa-phone"></i>
+
+                <div>
+                    <span>CALL SUPPORT</span>
+                    <p>+256 753 492143</p>
+                </div>
+            </div>
+
+        </div>
+
+    </footer>
+    <div class="note">
+        <p style="text-align: center;">
+            © 2025 Navo | Professional Mobility & Driver Services. All rights reserved
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // MOBILE MENU
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navLinks = document.querySelector(".nav-links");
+
+            menuToggle.addEventListener("click", () => {
+                navLinks.classList.toggle("active");
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Services in Kampala | NAVO</title>
+
+  <!-- SEO -->
+  <meta name="description"
+    content="Explore NAVO driver services including airport transfers, corporate drivers, personal drivers, and event transportation in Kampala.">
+
+  <meta name="keywords"
+    content="driver services Kampala, airport transfer Kampala, corporate drivers Uganda, hire personal driver Kampala">
+
+  <meta name="author" content="NAVO Uganda">
+
+  <meta property="og:title" content="Driver Services in Kampala | NAVO">
+  <meta property="og:description"
+    content="Browse NAVO services including airport transfers, corporate drivers, and personal driver hire in Kampala.">
+  <meta property="og:url" content="https://hadyjer.github.io/Navo/services.html">
+
+  <meta name="twitter:title" content="NAVO Driver Services Kampala">
+  <meta name="twitter:description" content="Find the right driver service for your needs in Kampala with NAVO.">
+
+  <!-- FAVICON -->
+  <link rel="icon" href="{% static 'core/images/navo_favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'core/services.css' %}">
+  <!-- GOOGLE FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "NAVO Driver Services",
+  "image": "https://hadyjer.github.io/Navo/images/preview.jpg",
+  "url": "https://hadyjer.github.io/Navo/",
+  "telephone": "+256753492143",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kampala",
+    "addressCountry": "UG"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Kampala"
+  },
+  "serviceType": "Driver and Chauffeur Services",
+  "priceRange": "$$",
+  "sameAs": [
+    "https://linkedin.com/in/nakiddehadijah",
+    "https://facebook.com/hadyjer",
+    "https://instagram.com/hady_jer",
+    "https://tiktok.com/@hady_jer"
+  ]
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Professional Driver Services",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "NAVO Driver Services"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Kampala"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Driver Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "On-Demand Personal Drivers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Airport Transfers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Corporate Drivers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Event & Wedding Drivers"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Monthly Drivers"
+        }
+      }
+    ]
+  }
+}
+</script>
+</head>
+
+<body>
+
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo-text">
+      <a href="{% url 'core:home' %}"><img src="{% static 'core/images/navologo.png' %}" alt="Navo" class="logo"></a>
+    </div>
+
+    <!-- HAMBURGER -->
+    <div class="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav>
+      <!-- Menu -->
+      <ul class="nav-links">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li><a href="{% url 'core:about' %}">About</a></li>
+        <li><a href="{% url 'core:services' %}">Services</a></li>
+        <li><a href="{% url 'core:contact' %}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <br><br>
+
+  <!-- ================= HERO ================= -->
+  <section class="services-hero">
+    <div class="align">
+      <h1>Professional Drivers & Mobility Services in Kampala</h1>
+      <p>
+        Professional mobility solutions designed to help individuals and businesses move safely, efficiently, and
+        stress-free across Kampala.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ================= MAJOR SERVICES ================= -->
+
+  <section class="service-feature">
+
+    <div class="feature-text">
+      <h2>On-Demand Personal Drivers</h2><br>
+      <p>
+        Stay productive while NAVO handles the road.
+        Our professional drivers provide reliable, stress-free movement across Kampala, allowing you to focus on work,
+        meetings, errands, and daily priorities without the fatigue of driving yourself.
+      </p>
+      <ul>
+        <li>✔ Flexible hourly or full-day bookings</li>
+        <li>✔ Ideal for professionals, families, and daily routines</li>
+        <li>✔ Reliable, safe, and consistent service</li>
+      </ul>
+    </div>
+
+    <div class="feature-image">
+      <img src="{% static 'core/images/driver.avif' %}">
+    </div>
+
+  </section>
+
+
+  <section class="service-feature reverse">
+
+    <div class="feature-text">
+      <h2>Airport Transfers</h2><br>
+      <p>
+        Reliable airport mobility designed for comfort and punctuality.
+        NAVO ensures smooth transfers to and from Entebbe Airport with professional coordination, timely pickups, and a
+        seamless travel experience.
+      </p>
+
+      <ul>
+        <li>✔ On-time guaranteed pickups and drop-offs</li>
+        <li>✔ Flight tracking for accurate timing</li>
+        <li>✔ Comfortable and reliable travel experience</li>
+      </ul>
+    </div>
+
+    <div class="feature-image">
+      <img src="{% static 'core/images/airport (3).jpg' %}">
+    </div>
+
+  </section>
+
+
+  <section class="service-feature">
+
+    <div class="feature-text">
+      <h2>Corporate Driver Services</h2><br>
+      <p>
+        Professional mobility solutions for executives, teams, and businesses.
+        NAVO supports corporate movement with trained drivers focused on punctuality, professionalism, discretion, and
+        operational efficiency.
+      </p>
+
+      <ul>
+        <li>✔ Professional, discreet, and well-trained drivers</li>
+        <li>✔ Reliable scheduling and time management</li>
+        <li>✔ Ideal for executives and business teams</li>
+      </ul>
+    </div>
+
+    <div class="feature-image">
+      <img src="{% static 'core/images/driver (2).jpg' %}">
+    </div>
+
+  </section>
+
+
+  <section class="service-feature reverse">
+
+    <div class="feature-text">
+      <h2>Car Management Services</h2><br>
+      <p>
+        Beyond driving, NAVO helps manage the daily movement and coordination of your vehicle.
+        From dedicated drivers to maintenance support and operational oversight, we help keep your car running
+        efficiently and reliably.
+      </p>
+      <ul>
+        <li>✔ Dedicated driver assigned to your vehicle</li>
+        <li>✔ Maintenance and servicing coordination</li>
+        <li>✔ Fuel monitoring and usage tracking</li>
+        <li>✔ Emergency support and assistance</li>
+      </ul>
+    </div>
+
+    <div class="feature-image">
+      <img src="{% static 'core/images/car5.jpg' %}" alt="Truck">
+    </div>
+
+  </section>
+
+
+  <!-- ================= SUPPORTING SERVICES ================= -->
+
+  <section class="services-grid">
+
+    <h2>More Services</h2><br><br>
+
+    <div class="grid-container">
+
+      <div class="grid-card">
+        <h3>Monthly Drivers</h3>
+        <p>
+          Consistent, dependable drivers assigned to support your routine, schedule, and daily mobility needs with
+          professionalism and trust.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Intercity Travel</h3>
+        <p>
+          Comfortable and professionally coordinated long-distance travel across Uganda for business, family, or
+          personal movement.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Event & Wedding Drivers</h3>
+        <p>
+          Reliable transportation coordination for weddings, events, and special occasions to ensure smooth guest
+          movement and stress-free logistics.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Night-Out Service</h3>
+        <p>
+          Enjoy your evening with confidence while NAVO ensures safe, comfortable, and reliable transportation home.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Car Hire</h3>
+        <p>
+          Flexible vehicle options available for self-drive or professionally chauffeured experiences tailored to your
+          needs.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Meet & Greet</h3>
+        <p>
+          Professional airport reception services with coordinated pickup assistance for guests, clients, and travelers.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Errand Assistance</h3>
+        <p>
+          Driver support for school runs, deliveries, errands, and day-to-day mobility tasks designed to simplify busy
+          schedules.
+        </p>
+      </div>
+
+      <div class="grid-card">
+        <h3>Elderly & Assisted Travel</h3>
+        <p>
+          Safe, patient, and supportive transportation services tailored for elderly passengers and individuals
+          requiring extra care and assistance.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= PRICING SECTION ================= -->
+
+  <section class="pricing-section">
+
+    <div class="pricing-heading">
+      <h2>Service Pricing</h2>
+      <p>
+        Flexible pricing designed for convenience, professionalism,
+        and reliable movement across Kampala.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- CARD -->
+      <div class="pricing-card">
+        <i class="fas fa-user"></i>
+        <h3>Personal Drivers</h3>
+
+        <div class="price-item">
+          <span>1 Hour Driver</span>
+          <strong>UGX 40,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Half Day</span>
+          <strong>UGX 120,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Full Day</span>
+          <strong>UGX 200,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Late Night Driver</span>
+          <strong>UGX 150,000</strong>
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="pricing-card">
+        <i class="fas fa-plane"></i>
+        <h3>Airport Transfers</h3>
+
+        <div class="price-item">
+          <span>Kampala → Entebbe</span>
+          <strong>UGX 180,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Entebbe → Kampala</span>
+          <strong>UGX 180,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>VIP Airport Service</span>
+          <strong>UGX 250,000</strong>
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="pricing-card">
+        <i class="fas fa-calendar"></i>
+        <h3>Monthly Packages</h3>
+
+        <div class="price-item">
+          <span>Weekday Driver</span>
+          <strong>UGX 650,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Full-Time Driver</span>
+          <strong>UGX 950,000</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Executive Driver</span>
+          <strong>UGX 1,500,000</strong>
+        </div>
+      </div>
+
+      <!-- CARD -->
+      <div class="pricing-card">
+        <i class="fas fa-building"></i>
+        <h3>Corporate Services</h3>
+
+        <div class="price-item">
+          <span>Executive Transport</span>
+          <strong>Custom</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Staff Coordination</span>
+          <strong>Custom</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Business Mobility</span>
+          <strong>Custom</strong>
+        </div>
+
+        <div class="price-item">
+          <span>Car Management</span>
+          <strong>Custom</strong>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="about-cta fade-in">
+    <h2>Ready to ride stress-free?</h2>
+    <a href="{% url 'core:contact' %}">Book a Driver</a>
+  </section>
+
+  <hr style="border: 1px solid #e6af2e; margin: 15px 20px;">
+
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <!-- LEFT -->
+      <div class="footer-brand">
+
+        <h2 class="footer-logo">
+          NAVO
+        </h2>
+
+        <p>
+          Professional driver and mobility services designed to make
+          movement around Kampala safer, smoother, and more productive
+          for individuals and businesses.
+        </p>
+
+        <div class="socials">
+          <a href="https://x.com/navoug" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://linkedin.com/company/navo-ug/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://facebook.com/share/1CUoRBxykX/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com/navo.ug" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+
+      </div>
+
+      <!-- LINKS -->
+      <div class="footer-links">
+
+        <div>
+          <h3>Company</h3>
+
+          <a href="{% url 'core:about' %}">About Us</a>
+          <a href="{% url 'core:services' %}">Services</a>
+          <a href="#">Careers</a>
+          <a href="#">News & Updates</a>
+        </div>
+
+        <div>
+          <h3>Mobility</h3>
+
+          <a href="{% url 'core:contact' %}">On-Demand Drivers</a>
+          <a href="{% url 'core:contact' %}">Airport Transfers</a>
+          <a href="{% url 'core:contact' %}">Corporate Drivers</a>
+          <a href="{% url 'core:contact' %}">Monthly Drivers</a>
+        </div>
+
+        <div>
+          <h3>Support</h3>
+
+          <a href="{% url 'core:contact' %}">Contact Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div class="footer-newsletter">
+
+        <h2>Get in touch</h2>
+
+        <p>
+          Receive updates, service announcements,
+          and mobility insights from NAVO.
+        </p>
+
+        <form>
+          <a href="{% url 'core:contact' %}">
+            <button>
+              Contact
+            </button>
+          </a>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+
+      <div class="bottom-item">
+        <i class="fas fa-location-dot"></i>
+
+        <div>
+          <span>LOCATION</span>
+          <p>Kampala, Uganda</p>
+        </div>
+      </div>
+
+      <div class="bottom-item">
+        <i class="fas fa-envelope"></i>
+
+        <div>
+          <span>EMAIL US</span>
+          <p>navoug@outlook.com</p>
+        </div>
+      </div>
+
+      <div class="bottom-item">
+        <i class="fas fa-phone"></i>
+
+        <div>
+          <span>CALL SUPPORT</span>
+          <p>+256 753 492143</p>
+        </div>
+      </div>
+
+    </div>
+
+  </footer>
+  <div class="note">
+    <p style="text-align: center;">
+      © 2025 Navo | Professional Mobility & Driver Services. All rights reserved
+    </p>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+    });
+  </script>
+</body>
+
+</html>

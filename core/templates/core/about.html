@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About NAVO | Trusted Drivers in Kampala</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Learn about NAVO, a trusted driver service in Kampala providing professional, vetted drivers for safe and reliable travel across Uganda.">
+
+    <meta name="keywords"
+        content="about NAVO, trusted drivers Kampala, professional drivers Uganda, driver service Kampala">
+
+    <meta name="author" content="NAVO Uganda">
+
+    <meta property="og:title" content="About NAVO | Professional Drivers Kampala">
+    <meta property="og:description"
+        content="Discover how NAVO connects you with trusted, professional drivers in Kampala.">
+    <meta property="og:url" content="https://hadyjer.github.io/Navo/about.html">
+
+    <meta name="twitter:title" content="About NAVO Kampala">
+    <meta name="twitter:description" content="Meet the team behind NAVO's trusted driver services in Kampala.">
+    <!-- FAVICON -->
+    <link rel="icon" href="{% static 'core/images/navo_favicon.png' %}">
+
+    <link rel="stylesheet" href="{% static 'core/about.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "NAVO Driver Services",
+  "image": "https://hadyjer.github.io/Navo/images/preview.jpg",
+  "url": "https://hadyjer.github.io/Navo/",
+  "telephone": "+256753492143",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kampala",
+    "addressCountry": "UG"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Kampala"
+  },
+  "serviceType": "Driver and Chauffeur Services",
+  "priceRange": "$$",
+  "sameAs": [
+    "https://linkedin.com/in/nakiddehadijah",
+    "https://facebook.com/hadyjer",
+    "https://instagram.com/hady_jer",
+    "https://tiktok.com/@hady_jer"
+  ]
+}
+</script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo-text">
+            <a href="{% url 'core:home' %}"><img src="{% static 'core/images/navologo.png' %}" alt="Navo"
+                    class="logo"></a>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <!-- Menu -->
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+                <li><a href="{% url 'core:services' %}">Services</a></li>
+                <li><a href="{% url 'core:contact' %}">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <div>
+            <h1 class="title">About NAVO</h1>
+            <p class="hero-subtext">
+                Professional driver and mobility solutions designed for convenience,
+                productivity, and peace of mind in Kampala.
+            </p>
+        </div>
+    </section>
+
+    <hr style="border: 1px solid #e6af2e; margin: 15px 20px;">
+    <section class="container">
+        <section class="about-story fade-in">
+            <h2>Who We Are</h2>
+
+            <p>
+                NAVO is a professional mobility and driver service built for people who value productivity,
+                convenience, reliability, and peace of mind. We help individuals, executives,
+                families, and businesses move around Kampala safely and efficiently without
+                the stress of driving themselves.
+            </p>
+
+            <p>
+                In a fast-moving city where traffic, parking, and daily movement can become
+                exhausting, NAVO allows clients to stay productive, focused, and comfortable
+                while experienced drivers handle the road.
+            </p>
+
+            <p>
+                Whether you need a personal driver for the day, airport transportation,
+                corporate mobility support, or long-term driver arrangements, NAVO delivers
+                professional service built on trust, punctuality, and consistency.
+            </p>
+
+            <p>
+                We are not simply offering transport. We are creating a smoother and more
+                dependable way for people and businesses to move.
+            </p>
+        </section>
+
+        <section class="how-it-works fade-in">
+
+            <h2>How NAVO Works</h2>
+            <p>
+                NAVO is designed to make professional mobility simple and reliable.
+                From short trips and airport transfers to recurring executive transportation,
+                our process is built around convenience, flexibility, and professionalism.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <p>
+                        Tell us where you need to go, when you need a driver, and the type of support
+                        required whether personal, corporate, airport, or event transportation.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <p>
+                        NAVO matches you with a professional, vetted driver selected based on your
+                        schedule, destination, and service needs.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <p>
+                        Your driver arrives on time and ready, allowing you to focus on work,
+                        meetings, calls, errands, or simply enjoying a stress-free journey.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <div class="icon">
+                        <i class="fas fa-repeat"></i>
+                    </div>
+                    <p>
+                        For recurring clients and businesses, NAVO provides consistent driver support
+                        that adapts to your routines, schedules, and mobility requirements.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+    </section>
+
+
+
+    <!-- DRIVER HIGHLIGHT -->
+    <section class="driver-highlight">
+
+        <h2 class="fade-in">Our Drivers</h2>
+
+        <div class="driver-grid">
+
+            <div class="driver-card fade-in">
+                <img src="{% static 'core/images/driver (5).jpg' %}" alt="Driver">
+                <h3>David M.</h3>
+                <p>Senior Driver • 6+ Years Experience</p>
+                <span>✔ Verified • ✔ Defensive Driving • ✔ Professional</span>
+            </div>
+
+            <div class="driver-card fade-in">
+                <img src="{% static 'core/images/driver.avif' %}" alt="Driver">
+                <h3>Samuel K.</h3>
+                <p>Corporate Driver • 5 Years Experience</p>
+                <span>✔ Executive Transport • ✔ Punctual • ✔ Trusted</span>
+            </div>
+
+            <div class="driver-card fade-in">
+                <img src="{% static 'core/images/driver (2).jpg' %}" alt="Driver">
+                <h3>Grace N.</h3>
+                <p>Personal Driver • 4 Years Experience</p>
+                <span>✔ Safe Driving • ✔ Friendly • ✔ Reliable</span>
+            </div>
+
+        </div>
+
+        <p style="text-align: left;">
+            At NAVO, professionalism is our standard. Every driver is carefully vetted,
+            experienced, and trained to deliver safe, respectful, and dependable service.
+            We prioritize punctuality, presentation, communication, and professionalism
+            to ensure every client enjoys a smooth and comfortable experience.
+        </p>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta fade-in">
+        <h2>Ready to ride stress-free?</h2>
+        <a href="{% url 'core:contact' %}">Book a Driver</a>
+    </section>
+
+
+    <hr style="border: 1px solid #e6af2e; margin: 15px 20px;">
+
+    <!-- ================= FOUNDER ================= -->
+
+    <section class="founder-section">
+
+        <div class="founder-container">
+
+            <div class="founder-image">
+                <img src="{% static 'core/images/founder (1).png' %}" alt="Founder">
+            </div>
+
+
+            <div class="founder-text">
+                <h2>Founder</h2>
+
+                <p style="color: black;">
+                    NAVO was created to solve a growing challenge in Kampala modern movement that is
+                    safe, reliable, professional, and stress-free. We saw the need for a mobility
+                    service that goes beyond transportation and helps people move more efficiently,
+                    comfortably, and productively every day.
+                </p>
+
+                <p style="color: black;">
+                    Today, NAVO is focused on building a trusted mobility brand centered around
+                    professionalism, accountability, and convenience. Our goal is to give individuals
+                    and businesses dependable driver support they can confidently rely on.
+                </p>
+
+                <h3>Our Mission</h3>
+                <p style="color: black;">
+                    To simplify movement through professional driver and mobility solutions that
+                    help people and businesses save time, reduce stress, and move efficiently.
+                </p>
+
+                <h3>Our Vision</h3>
+                <p style="color: black;">
+                    To become Africa’s most trusted mobility and professional driver service,
+                    known for reliability, professionalism, and seamless client experiences.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 1px solid #e6af2e; margin: 15px 20px;">
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <!-- LEFT -->
+            <div class="footer-brand">
+
+                <h2 class="footer-logo">
+                    NAVO
+                </h2>
+
+                <p>
+                    Professional driver and mobility services designed to make
+                    movement around Kampala safer, smoother, and more productive
+                    for individuals and businesses.
+                </p>
+
+                <div class="socials">
+                    <a href="https://x.com/navoug" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://linkedin.com/company/navo-ug/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://facebook.com/share/1CUoRBxykX/" target="_blank"><i
+                            class="fa-brands fa-facebook"></i></a>
+                    <a href="https://instagram.com/navo.ug" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-links">
+
+                <div>
+                    <h3>Company</h3>
+
+                    <a href="{% url 'core:about' %}">About Us</a>
+                    <a href="{% url 'core:services' %}">Services</a>
+                    <a href="#">Careers</a>
+                    <a href="#">News & Updates</a>
+                </div>
+
+                <div>
+                    <h3>Mobility</h3>
+
+                    <a href="{% url 'core:contact' %}">On-Demand Drivers</a>
+                    <a href="{% url 'core:contact' %}">Airport Transfers</a>
+                    <a href="{% url 'core:contact' %}">Corporate Drivers</a>
+                    <a href="{% url 'core:contact' %}">Monthly Drivers</a>
+                </div>
+
+                <div>
+                    <h3>Support</h3>
+
+                    <a href="{% url 'core:contact' %}">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="footer-newsletter">
+
+                <h2>Get in touch</h2>
+
+                <p>
+                    Receive updates, service announcements,
+                    and mobility insights from NAVO.
+                </p>
+
+                <form>
+                    <a href="{% url 'core:contact' %}">
+                        <button>
+                            Contact
+                        </button>
+                    </a>
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+
+            <div class="bottom-item">
+                <i class="fas fa-location-dot"></i>
+
+                <div>
+                    <span>LOCATION</span>
+                    <p>Kampala, Uganda</p>
+                </div>
+            </div>
+
+            <div class="bottom-item">
+                <i class="fas fa-envelope"></i>
+
+                <div>
+                    <span>EMAIL US</span>
+                    <p>navoug@outlook.com</p>
+                </div>
+            </div>
+
+            <div class="bottom-item">
+                <i class="fas fa-phone"></i>
+
+                <div>
+                    <span>CALL SUPPORT</span>
+                    <p>+256 753 492143</p>
+                </div>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <div class="note">
+        <p style="text-align: center;">
+            © 2025 Navo | Professional Mobility & Driver Services. All rights reserved
+        </p>
+    </div>
+
+
+
+
+
+    <script>
+        // FADE IN ON SCROLL
+        const elements = document.querySelectorAll(".fade-in");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        });
+
+        elements.forEach(el => observer.observe(el));
+
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navLinks = document.querySelector(".nav-links");
+
+            menuToggle.addEventListener("click", () => {
+                navLinks.classList.toggle("active");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

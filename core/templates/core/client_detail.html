@@ -1,0 +1,42 @@
+{% extends 'core/staff_base.html' %}{% block title %}Client details · NAVO{% endblock %}
+{% block content %}<p class="eyebrow">Client management</p>
+<h1>{{ client.get_full_name }}</h1>
+<section class="account-card">
+    <h2>Profile</h2>
+    <p><strong>Account type:</strong> {{ client.get_role_display }}</p>
+    <p><strong>Email:</strong> {{ client.email }}</p>
+    <p><strong>Phone:</strong> {{ client.client_profile.phone }}</p>
+    <p><strong>Address:</strong> {{ client.client_profile.address|default:'Not provided'|linebreaksbr }}</p>{% if
+    client.role == 'business' %}<p><strong>Business:</strong> {{ client.client_profile.company_name }}</p>
+    <p><strong>Business contact:</strong> {{ client.client_profile.business_contact_name }}</p>
+    <p><strong>Registration reference:</strong> {{ client.client_profile.business_registration_reference|default:'Not
+        provided' }}</p>{% endif %}<p><strong>Account created:</strong> {{ client.client_profile.created_at }}</p>
+</section>
+<section class="account-card">
+    <h2>Booking history</h2>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Category</th>
+                    <th>Duration</th>
+                    <th>Service start</th>
+                    <th>Status</th>
+                    <th>Driver</th>
+                </tr>
+            </thead>
+            <tbody>{% for booking in bookings %}<tr>
+                    <td><a href="{% url 'bookings:staff_detail' booking.pk %}">{{ booking.reference }}</a></td>
+                    <td>{{ booking.get_category_display }}</td>
+                    <td>{{ booking.get_duration_type_display }}</td>
+                    <td>{{ booking.start_date }} {{ booking.start_time }}</td>
+                    <td>{{ booking.get_status_display }}</td>
+                    <td>{% with assignment=booking.current_assignment %}{% if assignment %}{{
+                        assignment.driver.full_name }}{% else %}Unassigned{% endif %}{% endwith %}</td>
+                </tr>{% empty %}<tr>
+                    <td colspan="6">This client has not submitted a booking.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</section>{% endblock %}

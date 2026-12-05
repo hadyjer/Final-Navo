@@ -1,0 +1,51 @@
+{% extends 'core/staff_base.html' %}
+{% block title %}Booking calendar · NAVO{% endblock %}
+
+{% block content %}
+<p class="eyebrow">Staff schedule</p>
+<h1>Booking calendar</h1>
+<p>Upcoming and ongoing booking requests from {{ today }} through {{ until }}.</p>
+
+<section class="account-card">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Start</th>
+                    <th>Service period</th>
+                    <th>Booking</th>
+                    <th>Client</th>
+                    <th>Schedule</th>
+                    <th>Driver</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.start_date }} {{ booking.start_time }}</td>
+                        <td>{{ booking.end_date|default:'Ongoing' }}{% if booking.end_time %} {{ booking.end_time }}{% endif %}</td>
+                        <td><a href="{% url 'bookings:staff_detail' booking.pk %}">{{ booking.reference }}</a><br>{{ booking.get_category_display }}</td>
+                        <td>{{ booking.client.get_full_name }}</td>
+                        <td>
+                            {% if booking.working_days %}
+                                {{ booking.working_days|join:', ' }} · {{ booking.daily_start_time }}–{{ booking.daily_end_time }}
+                            {% else %}
+                                One-time
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% with assignment=booking.current_assignment %}
+                                {% if assignment %}{{ assignment.driver.full_name }}{% else %}Unassigned{% endif %}
+                            {% endwith %}
+                        </td>
+                        <td>{{ booking.get_status_display }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">No bookings in this period.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

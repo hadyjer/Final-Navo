@@ -1,0 +1,60 @@
+{% extends 'core/staff_base.html' %}{% block title %}Driver management · NAVO{% endblock %}
+{% block content %}
+<div class="dashboard-heading">
+    <div>
+        <p class="eyebrow">Staff workspace</p>
+        <h1>Driver management</h1>
+        <p>Only staff can view driver records and vetting information.</p>
+    </div><a class="primary-button button-link" href="{% url 'drivers:create' %}">Add driver</a>
+</div>
+<section class="account-card">
+    <form method="get" class="filter-row"><input type="search" name="q" value="{{ query }}"
+            placeholder="Search name, phone, or email" aria-label="Search drivers"><select name="vetting">
+            <option value="">All vetting statuses</option>{% for value,label in vetting_choices %}<option
+                value="{{ value }}" {% if vetting == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select><select name="employment">
+            <option value="">All employment statuses</option>{% for value,label in employment_choices %}<option
+                value="{{ value }}" {% if employment == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select><select name="availability">
+            <option value="">All availability statuses</option>{% for value,label in availability_choices %}<option
+                value="{{ value }}" {% if availability == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select><button class="primary-button" type="submit">Filter</button></form>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Vetting</th>
+                    <th>Employment</th>
+                    <th>Availability</th>
+                    <th>Permit expiry</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>{% for driver in page %}<tr>
+                    <td>{{ driver.full_name }}</td>
+                    <td>{{ driver.phone }}</td>
+                    <td>{{ driver.get_vetting_status_display }}</td>
+                    <td>{{ driver.get_employment_status_display }}</td>
+                    <td>{{ driver.get_availability_status_display }}</td>
+                    <td>{{ driver.driving_permit_expiry }}</td>
+                    <td><a href="{% url 'drivers:detail' driver.pk %}">View</a></td>
+                </tr>{% empty %}<tr>
+                    <td colspan="7">No drivers match these filters.</td>
+                </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    {% if page.has_other_pages %}
+        <nav class="pagination" aria-label="Pagination">
+            {% if page.has_previous %}
+                <a href="?page={{ page.previous_page_number }}&amp;q={{ query }}&amp;vetting={{ vetting }}&amp;employment={{ employment }}&amp;availability={{ availability }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}
+                <a href="?page={{ page.next_page_number }}&amp;q={{ query }}&amp;vetting={{ vetting }}&amp;employment={{ employment }}&amp;availability={{ availability }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</section>
+{% endblock %}

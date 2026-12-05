@@ -1,0 +1,68 @@
+{% extends 'accounts/base.html' %}{% block title %}Request a driver · NAVO{% endblock %}
+{% block content %}<section class="account-card booking-card">
+  <p class="eyebrow">Booking request</p>
+  <h1>Tell us what you need</h1>
+  <p>NAVO supplies a professional driver. You provide the vehicle.</p>
+  <form method="post" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div class="form-errors">{{
+      form.non_field_errors }}</div>{% endif %}
+    <div class="booking-grid">
+      <div class="form-field"><label for="{{ form.category.id_for_label }}">Booking category</label>{{ form.category
+        }}{{ form.category.errors }}</div>
+      <div class="form-field"><label for="{{ form.duration_type.id_for_label }}">Duration</label>{{ form.duration_type
+        }}{{ form.duration_type.errors }}</div>
+      <div class="form-field"><label for="{{ form.booking_type.id_for_label }}">Booking type</label>{{ form.booking_type
+        }}{{ form.booking_type.errors }}</div>
+      <div class="form-field"><label for="{{ form.start_date.id_for_label }}">Start date</label>{{ form.start_date }}{{
+        form.start_date.errors }}</div>
+      <div class="form-field"><label for="{{ form.start_time.id_for_label }}">Start time</label>{{ form.start_time }}{{
+        form.start_time.errors }}</div>
+      <div class="form-field"><label for="{{ form.end_date.id_for_label }}">End date (if known)</label>{{ form.end_date
+        }}{{ form.end_date.errors }}</div>
+      <div class="form-field conditional-field" data-duration="hourly"><label for="{{ form.end_time.id_for_label }}">End
+          time</label>{{ form.end_time }}{{ form.end_time.errors }}</div>
+      <div class="form-field conditional-field" data-duration="hourly"><label
+          for="{{ form.number_of_hours.id_for_label }}">Or number of hours</label>{{ form.number_of_hours }}{{
+        form.number_of_hours.errors }}</div>
+      <div class="form-field conditional-field" data-duration="daily"><label
+          for="{{ form.daily_working_hours.id_for_label }}">Expected working hours per day</label>{{
+        form.daily_working_hours }}{{ form.daily_working_hours.errors }}</div>
+      <div class="form-field conditional-field" data-duration="monthly,dedicated" data-recurring="true"><label
+          for="{{ form.daily_start_time.id_for_label }}">Daily schedule starts</label>{{ form.daily_start_time }}{{
+        form.daily_start_time.errors }}</div>
+      <div class="form-field conditional-field" data-duration="monthly,dedicated" data-recurring="true"><label
+          for="{{ form.daily_end_time.id_for_label }}">Daily schedule ends</label>{{ form.daily_end_time }}{{
+        form.daily_end_time.errors }}</div>
+      <fieldset class="form-field conditional-field day-picker" data-duration="monthly,dedicated" data-recurring="true">
+        <legend>Days the driver is needed</legend>{{ form.working_days }}{{ form.working_days.errors }}
+      </fieldset>
+      <div class="form-field"><label for="{{ form.pickup_location.id_for_label }}">Pickup location</label>{{
+        form.pickup_location }}{{ form.pickup_location.errors }}</div>
+      <div class="form-field"><label for="{{ form.destination.id_for_label }}">Destination (if applicable)</label>{{
+        form.destination }}{{ form.destination.errors }}</div>
+      <div class="form-field"><label for="{{ form.contact_person.id_for_label }}">Assignment contact person</label>{{
+        form.contact_person }}{{ form.contact_person.errors }}</div>
+      <div class="form-field"><label for="{{ form.contact_phone.id_for_label }}">Assignment contact number</label>{{
+        form.contact_phone }}{{ form.contact_phone.errors }}</div>
+      <div class="form-field full-width"><label for="{{ form.assignment_description.id_for_label }}">Assignment
+          details</label>{{ form.assignment_description }}{{ form.assignment_description.errors }}</div>
+      <div class="form-field full-width"><label for="{{ form.special_instructions.id_for_label }}">Special instructions
+          (optional)</label>{{ form.special_instructions }}{{ form.special_instructions.errors }}</div>
+    </div>
+    <button class="primary-button" type="submit">Submit booking request</button>
+  </form>
+</section>
+<script>
+  const duration = document.getElementById('id_duration_type');
+  const bookingType = document.getElementById('id_booking_type');
+  function updateScheduleFields() {
+    document.querySelectorAll('.conditional-field').forEach((field) => {
+      const durations = (field.dataset.duration || '').split(',');
+      const show = durations.includes(duration.value) || (field.dataset.recurring === 'true' && bookingType.value === 'recurring');
+      field.hidden = !show;
+    });
+  }
+  duration.addEventListener('change', updateScheduleFields);
+  bookingType.addEventListener('change', updateScheduleFields);
+  updateScheduleFields();
+</script>
+{% endblock %}
